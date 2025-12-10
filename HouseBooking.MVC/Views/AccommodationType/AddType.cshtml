@@ -1,0 +1,42 @@
+﻿@{
+	@model CreateAccommodationTypeViewModel
+	ViewData["Title"] = "Create type";
+}
+<h1>Create Type</h1>
+<p>Type</p>
+<div class="col-md-7">
+	<form asp-action="AddType" asp-controller="AccommodationType" enctype="multipart/form-data">
+		<div class="form-group">
+			<label asp-for="Name"></label>
+			<input asp-for="Name" class="form-control" />
+			<span asp-validation-for="Name" class="text-danger"></span>
+		</div>
+		<div class="form-group">
+			<label asp-for="Description"></label>
+			<input asp-for="Description" class="form-control" />
+			<span asp-validation-for="Description" class="text-danger"></span>
+		</div>
+		<div class="form-group">
+			<label asp-for="BasePrice"></label>
+			<input asp-for="BasePrice" class="form-control" />
+			<span asp-validation-for="BasePrice" class="text-danger"></span>
+		</div>		
+		<div class="form-group">
+			<label asp-for="MaxCapacity"></label>
+			<input asp-for="MaxCapacity" type="number" class="form-control" />
+			<span asp-validation-for="MaxCapacity" class="text-danger"></span>
+		</div>		
+		<div class="form-group">
+			<label asp-for="ImageFile"></label>
+			<input asp-for="ImageFile" class="form-control" type="file" id="formFile" />
+			<span asp-validation-for="ImageFile" class="text-danger"></span>
+		</div>
+		<div class="form-group">
+			<button class="btn btn-primary">Create</button>
+		</div>
+	</form>
+</div>
+
+@section Scripts {
+	@await Html.PartialAsync("_ValidationScriptsPartial.cshtml")
+}

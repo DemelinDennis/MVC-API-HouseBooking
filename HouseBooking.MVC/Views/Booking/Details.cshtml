@@ -1,0 +1,29 @@
+﻿@{
+    ViewData["Title"] = "Details";
+    @model BookingViewModel
+
+}
+<h3>@Model.AccommodationType.Name</h3>
+<p>Booking Detials</p>
+<div class="row">
+    @if (Model.AccommodationType.ImageUrl != null)
+    {
+        <img src="~/uploads/@Model.AccommodationType.ImageUrl" class="col-4 p-3" alt="@Model.AccommodationType.Name">
+    }
+    <div class="col-8">
+        <p><bold class="fw-bold">Datum: </bold>@Model.ArrivalDate - @Model.DapartureDate</p>
+        <p><bold class="fw-bold">Beschrijving: </bold>@Model.AccommodationType.Description</p>        
+        <p><bold class="fw-bold">Price: €</bold>@Model.TotalPrice</p>
+        <p><bold class="fw-bold">Booking Status: </bold>@Model.BookingStatus</p>
+    </div>
+</div>
+
+<!-- Cancel & Back -->
+
+<span><a class="btn btn-primary" asp-controller="Booking" asp-action="Cancel" asp-route-id="@Model.Id">Edit</a></span>
+</br>
+<a asp-controller="Booking" asp-action="Index">Terug naar lijst</a>
+
+@section Scripts {
+    @await Html.PartialAsync("_ValidationScriptsPartial.cshtml")
+}

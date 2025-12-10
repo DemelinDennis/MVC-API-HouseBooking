@@ -1,0 +1,27 @@
+﻿@{
+    @model List<BookingViewModel>
+    ViewData["Title"] = "Bookings";
+
+}
+<h1 class="fw-light">Bookings</h1>
+<div class="container-fluid">
+    <div class="d-flex flex-wrap text-center" style="max-width: 100%;">
+        @if(Model.Count == 0)
+        {
+            <h2 class="fw-light">Geen Type's</h2>
+        }
+        else
+        {
+            @foreach (BookingViewModel item in Model)
+            {   
+                <div class="card" style="width: 18rem;">
+                    <div class="card-body">
+                        <h5 class="card-title">@item.ArrivalDate.ToShortDateString() - @item.DapartureDate.ToShortDateString()</h5>
+                        <p class="card-text">Price: @item.TotalPrice</p>
+                        <a class="card-link" asp-action="Details" asp-controller="Booking" asp-route-id="@item.Id">Details</a>
+                    </div>
+                </div>
+            }
+        }
+    </div>
+</div>

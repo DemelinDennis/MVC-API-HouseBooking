@@ -1,0 +1,27 @@
+﻿@{
+    ViewData["Title"] = "Details";
+    @model AccommodationTypeViewModel
+
+}
+<h3>@Model.Name</h3>
+<p>Details</p>
+<div class="row">
+    @if (Model.ImageUrl != null)
+    {
+        <img src="~/uploads/@Model.ImageUrl" class="col-4 p-3" alt="@Model.Name">
+    }
+    <div class="col-8">
+        <p><bold class="fw-bold">Naam: </bold>@Model.Name</p>
+        <p><bold class="fw-bold">Beschrijving: </bold>@Model.Description</p>
+        <p><bold class="fw-bold">Maximum Capacity: </bold>@Model.MaxCapacity</p>
+        <p><bold class="fw-bold">Base price: €</bold>@Model.BasePrice</p>
+    </div>
+</div>
+
+<!-- Update & Back -->
+@if ((await AuthorizationService.AuthorizeAsync(User, "AdminOnly")).Succeeded)
+{
+    <span><a class="btn btn-primary" asp-controller="AccommodationType" asp-action="Update" asp-route-id="@Model.Id">Edit</a></span>
+}
+</br>
+<a asp-controller="AccommodationType" asp-action="Index">Terug naar lijst</a>

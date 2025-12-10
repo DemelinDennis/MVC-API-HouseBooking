@@ -1,0 +1,22 @@
+﻿@{
+    ViewData["Title"] = "Details";
+    @model DetailsAccommodationViewModel
+
+}
+
+<h3>@Model.AccommodationNumber</h3>
+<p>Details</p>
+<div class="row">
+@if (Model.AccommodationTypeViewModel.ImageUrl != null)
+{
+            <img src="~/uploads/@Model.AccommodationTypeViewModel.ImageUrl" class="col-4 p-3" alt="@Model.AccommodationTypeViewModel.Name">
+}
+    <div class="col-8">
+        <p><bold class="fw-bold">Naam: </bold>@Model.AccommodationTypeViewModel.Name</p>
+        <p><bold class="fw-bold">Beschrijving: </bold>@Model.AccommodationTypeViewModel.Description</p>
+        <p><bold class="fw-bold">Maximum Capacity: </bold>@Model.AccommodationTypeViewModel.MaxCapacity</p>
+        <p><bold class="fw-bold">Base price: €</bold>@Model.AccommodationTypeViewModel.BasePrice</p>
+    </div>
+</div> 
+
+<a asp-controller="Accommodation" asp-action="Index">Terug naar lijst</a>
